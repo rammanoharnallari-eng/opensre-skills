@@ -1,0 +1,10 @@
+# SYNTHETIC fixture - journalctl -u alloy on prod node log-agent-11.example.internal (UTC), after backend cert rotation
+ts=2026-12-20T03:10:02.551Z level=error msg="final error sending batch" component_path=/ component_id=loki.write.default status=-1 tenant="" error="Post \"https://logs.example.internal/loki/api/v1/push\": tls: failed to verify certificate: x509: certificate signed by unknown authority"
+ts=2026-12-20T03:10:33.902Z level=warn msg="error sending batch, will retry" component_path=/ component_id=loki.write.default status=-1 error="Post \"https://logs.example.internal/loki/api/v1/push\": tls: failed to verify certificate: x509: certificate signed by unknown authority"
+# ls -la /var/lib/alloy/data
+drwxr-x--- alloy alloy  loki.source.file.app
+drwxr-x--- alloy alloy  loki.source.journal.system
+drwxr-x--- alloy alloy  prometheus.remote_write.default
+# openssl s_client -connect logs.example.internal:443 -servername logs.example.internal -CAfile /etc/alloy/tls/internal-ca.pem
+    Verify return code: 20 (unable to get local issuer certificate)
+issuer=CN = Example Internal Issuing CA 3

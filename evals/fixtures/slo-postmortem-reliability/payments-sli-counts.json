@@ -1,0 +1,10 @@
+{
+  "_comment": "SYNTHETIC fixture for OpenSRE evals - not real service data.",
+  "service": "payments-api",
+  "slo": {"sli": "availability (non-5xx / all valid requests)", "target": 0.999, "window_days": 30},
+  "window_30d": {"valid_requests": 250000000, "bad_requests": 180000},
+  "last_1h": {"valid_requests": 900000, "bad_requests": 14000},
+  "last_5m": {"valid_requests": 75000, "bad_requests": 1300},
+  "alert_policy_in_use": "single threshold: page if 5xx ratio > 5% for 10m",
+  "captured_at_utc": "2026-08-03T10:00:00Z"
+}

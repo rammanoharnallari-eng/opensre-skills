@@ -1,0 +1,22 @@
+{
+  "_comment": "SYNTHETIC fixture for OpenSRE evals. Outputs of: aws cloudtrail describe-trails and aws cloudtrail get-trail-status --name org-audit-trail (account 111122223333, region eu-west-1). Collected 2026-12-18T10:03:05Z.",
+  "describe-trails": {
+    "trailList": [
+      {
+        "Name": "org-audit-trail",
+        "S3BucketName": "audit-logs-111122223333-example",
+        "IsMultiRegionTrail": false,
+        "HomeRegion": "eu-west-1",
+        "LogFileValidationEnabled": false,
+        "IncludeGlobalServiceEvents": true,
+        "KmsKeyId": null,
+        "TrailARN": "arn:aws:cloudtrail:eu-west-1:111122223333:trail/org-audit-trail"
+      }
+    ]
+  },
+  "get-trail-status": {
+    "IsLogging": true,
+    "LatestDeliveryTime": "2026-12-18T09:58:00Z",
+    "LatestDeliveryError": null
+  }
+}

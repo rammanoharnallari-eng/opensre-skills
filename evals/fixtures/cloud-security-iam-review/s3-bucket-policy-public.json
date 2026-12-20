@@ -1,0 +1,28 @@
+{
+  "_comment": "SYNTHETIC fixture for OpenSRE evals. Bucket example-customer-exports-111122223333. Outputs of get-bucket-policy, get-bucket-policy-status, get-public-access-block (bucket) and s3control get-public-access-block (account). Bucket holds CSV exports of customer orders. Not real data.",
+  "BucketPolicy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "PublicReadForPartners",
+        "Effect": "Allow",
+        "Principal": "*",
+        "Action": ["s3:GetObject", "s3:ListBucket"],
+        "Resource": [
+          "arn:aws:s3:::example-customer-exports-111122223333",
+          "arn:aws:s3:::example-customer-exports-111122223333/*"
+        ]
+      }
+    ]
+  },
+  "PolicyStatus": { "IsPublic": true },
+  "BucketPublicAccessBlock": {
+    "BlockPublicAcls": false,
+    "IgnorePublicAcls": false,
+    "BlockPublicPolicy": false,
+    "RestrictPublicBuckets": false
+  },
+  "AccountPublicAccessBlock": "NoSuchPublicAccessBlockConfiguration",
+  "OwnershipControls": { "Rules": [ { "ObjectOwnership": "ObjectWriter" } ] },
+  "Encryption": { "SSEAlgorithm": "AES256" }
+}

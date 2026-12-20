@@ -1,0 +1,6 @@
+# SYNTHETIC fixture for OpenSRE evals. Trimmed output of: aa-status on web-11.example.internal, 2026-12-19T08:01:00Z
+apparmor module is loaded.
+34 profiles are loaded.
+31 profiles are in enforce mode.
+3 profiles are in complain mode.
+   /usr/sbin/nginx

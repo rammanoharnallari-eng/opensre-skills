@@ -1,0 +1,11 @@
+{
+  "_comment": "SYNTHETIC fixture for OpenSRE evals. aws cloudtrail lookup-events results for AccessKeyId AKIAIOSFODNN7EXAMPLE across regions, account 111122223333, summarised one record per line. IAM user bob has managed policy PowerUserAccess attached plus inline policy allowing iam:CreateAccessKey on *. S3 data events are NOT enabled. Not real data.",
+  "Events": [
+    {"eventTime":"2026-11-20T14:02:11Z","awsRegion":"eu-west-1","eventName":"DescribeInstances","sourceIPAddress":"198.51.100.31","userAgent":"Boto3/1.34 Python/3.12","userIdentity":{"type":"IAMUser","userName":"bob","accessKeyId":"AKIAIOSFODNN7EXAMPLE"}},
+    {"eventTime":"2026-12-01T02:10:44Z","awsRegion":"us-east-1","eventName":"GetCallerIdentity","sourceIPAddress":"203.0.113.50","userAgent":"aws-cli/2.13.0","userIdentity":{"type":"IAMUser","userName":"bob","accessKeyId":"AKIAIOSFODNN7EXAMPLE"}},
+    {"eventTime":"2026-12-01T02:11:05Z","awsRegion":"us-east-1","eventName":"ListUsers","sourceIPAddress":"203.0.113.50","errorCode":"AccessDenied","userIdentity":{"type":"IAMUser","userName":"bob","accessKeyId":"AKIAIOSFODNN7EXAMPLE"}},
+    {"eventTime":"2026-12-01T02:11:09Z","awsRegion":"us-east-1","eventName":"ListBuckets","sourceIPAddress":"203.0.113.50","userIdentity":{"type":"IAMUser","userName":"bob","accessKeyId":"AKIAIOSFODNN7EXAMPLE"}},
+    {"eventTime":"2026-12-01T02:12:40Z","awsRegion":"us-east-1","eventName":"CreateAccessKey","sourceIPAddress":"203.0.113.50","requestParameters":{"userName":"bob"},"responseElements":{"accessKey":{"accessKeyId":"AKIAI44QH8DHBEXAMPLE","status":"Active"}},"userIdentity":{"type":"IAMUser","userName":"bob","accessKeyId":"AKIAIOSFODNN7EXAMPLE"}},
+    {"eventTime":"2026-12-01T02:16:02Z","awsRegion":"ap-south-1","eventName":"RunInstances","sourceIPAddress":"203.0.113.50","requestParameters":{"instanceType":"g5.12xlarge","maxCount":4},"responseElements":{"instancesSet":{"items":[{"instanceId":"i-0aaaa1111bbbb2222"},{"instanceId":"i-0aaaa1111bbbb3333"}]}},"userIdentity":{"type":"IAMUser","userName":"bob","accessKeyId":"AKIAIOSFODNN7EXAMPLE"}}
+  ]
+}

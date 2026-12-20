@@ -1,0 +1,13 @@
+// SYNTHETIC fixture - node web-04.example.internal (Alloy v1.23.0, Docker container)
+local.file_match "sys" {
+  path_targets = [{"__path__" = "/var/log/*.log"}, {"__path__" = "/var/log/syslog"}, {"__path__" = "/var/log/sys*"}]
+}
+loki.source.file "sys" {
+  targets    = local.file_match.sys.targets
+  forward_to = [loki.write.default.receiver]
+}
+loki.source.journal "system" {
+  forward_to = [loki.write.default.receiver]
+}
+// docker run ... grafana/alloy run /etc/alloy/config.alloy   (no volume for --storage.path; container recreated nightly by CI)
+// Loki: each syslog line appears 2-3 times; spike of old lines every day at 00:05 UTC.

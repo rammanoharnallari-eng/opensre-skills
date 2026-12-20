@@ -1,0 +1,5 @@
+# SYNTHETIC fixture for OpenSRE evals. Output of: sshd -T | grep -Ei 'permitrootlogin|passwordauthentication|maxauthtries|x11forwarding' on app-03.example.internal
+permitrootlogin yes
+passwordauthentication yes
+maxauthtries 4
+x11forwarding no

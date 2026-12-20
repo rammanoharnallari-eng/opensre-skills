@@ -1,0 +1,6 @@
+# SYNTHETIC fixture - journalctl -u rsyslog excerpt from web-01.example.internal (times UTC). Wording is illustrative.
+Dec 20 02:00:11 web-01 rsyslogd[912]: not permitted to talk to peer, certificate invalid: certificate expired [v8.2312.0]
+Dec 20 02:00:11 web-01 rsyslogd[912]: netstream session 0x55d0c1a2b3c0 from 192.0.2.10 will be closed due to error [v8.2312.0]
+Dec 20 02:00:11 web-01 rsyslogd[912]: action 'action-1-builtin:omfwd' suspended (module 'builtin:omfwd'), retry 0. There should be messages before this one giving the reason for suspension. [v8.2312.0]
+Dec 20 02:00:41 web-01 rsyslogd[912]: action 'action-1-builtin:omfwd' suspended (module 'builtin:omfwd'), retry 1. [v8.2312.0]
+Dec 20 02:30:11 web-01 rsyslogd[912]: action 'action-1-builtin:omfwd' suspended (module 'builtin:omfwd'), retry 60. [v8.2312.0]

@@ -1,0 +1,78 @@
+# OpenSRE skill catalogue. scripts/validate_repo.py checks this file against skills/.
+library: OpenSRE Skills
+version: 2.0.0-rc.1
+skills:
+  # Core SRE skills (1.x)
+  - name: incident-triage-response
+    group: core
+    added_in: 1.0.0
+    scenario_prefix: TRI
+  - name: kubernetes-troubleshooting
+    group: core
+    added_in: 1.0.0
+    scenario_prefix: K8S
+  - name: aws-infrastructure-operations
+    group: core
+    added_in: 1.0.0
+    scenario_prefix: AWS
+  - name: observability-metrics-alerting
+    group: core
+    added_in: 1.0.0
+    scenario_prefix: OBS
+  - name: log-analysis-troubleshooting
+    group: core
+    added_in: 1.0.0
+    scenario_prefix: LOG
+  - name: linux-systems-troubleshooting
+    group: core
+    added_in: 1.0.0
+    scenario_prefix: LIN
+  - name: database-reliability
+    group: core
+    added_in: 1.0.0
+    scenario_prefix: DB
+  - name: deployment-change-safety
+    group: core
+    added_in: 1.0.0
+    scenario_prefix: DEP
+  - name: capacity-performance-engineering
+    group: core
+    added_in: 1.0.0
+    scenario_prefix: CAP
+  - name: slo-postmortem-reliability
+    group: core
+    added_in: 1.0.0
+    scenario_prefix: SLO
+  # Security, compliance and telemetry agents (2.0)
+  - name: cis-benchmark-security-hardening
+    group: security
+    added_in: 2.0.0
+    scenario_prefix: CIS
+  - name: syslog-agent-operations
+    group: security
+    added_in: 2.0.0
+    scenario_prefix: SYS
+  - name: grafana-alloy-agent-operations
+    group: security
+    added_in: 2.0.0
+    scenario_prefix: ALY
+  - name: cloud-security-iam-review
+    group: security
+    added_in: 2.0.0
+    scenario_prefix: IAM
+  - name: siem-security-log-investigation
+    group: security
+    added_in: 2.0.0
+    scenario_prefix: SIEM
+  - name: linux-security-hardening
+    group: security
+    added_in: 2.0.0
+    scenario_prefix: LNX
+  - name: vulnerability-patch-management
+    group: security
+    added_in: 2.0.0
+    scenario_prefix: VUL
+  - name: security-incident-response
+    group: security
+    added_in: 2.0.0
+    scenario_prefix: IR

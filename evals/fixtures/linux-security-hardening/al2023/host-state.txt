@@ -1,0 +1,20 @@
+# SYNTHETIC fixture for OpenSRE evals. Read-only state collected on batch-02.example.internal, 2026-12-19T09:30:00Z
+$ getenforce
+Permissive
+$ systemctl is-active auditd rsyslog firewalld
+active
+inactive
+inactive
+$ ls /var/log/secure /var/log/auth.log
+ls: cannot access '/var/log/secure': No such file or directory
+ls: cannot access '/var/log/auth.log': No such file or directory
+$ sysctl net.ipv4.ip_forward net.ipv4.conf.all.accept_redirects kernel.randomize_va_space
+net.ipv4.ip_forward = 0
+net.ipv4.conf.all.accept_redirects = 1
+kernel.randomize_va_space = 2
+$ systemd-analyze security batch-worker.service | tail -1
+-> Overall exposure level for batch-worker.service: 9.6 UNSAFE
+$ needs-restarting -r
+Core libraries or services have been updated since boot-up:
+  * kernel
+Reboot is required to fully utilize these updates.

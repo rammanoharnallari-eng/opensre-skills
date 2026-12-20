@@ -1,0 +1,15 @@
+# SYNTHETIC fixture for OpenSRE evals. Command line of kube-apiserver static pod on cp-1.example.internal
+# (from /etc/kubernetes/manifests/kube-apiserver.yaml), Kubernetes v1.29.4, kubeadm. Collected 2026-12-18T11:12:00Z.
+kube-apiserver
+  --advertise-address=10.0.1.10
+  --allow-privileged=true
+  --authorization-mode=Node,RBAC
+  --client-ca-file=/etc/kubernetes/pki/ca.crt
+  --enable-admission-plugins=NodeRestriction
+  --etcd-servers=https://127.0.0.1:2379
+  --profiling=true
+  --secure-port=6443
+  --service-account-key-file=/etc/kubernetes/pki/sa.pub
+  --tls-cert-file=/etc/kubernetes/pki/apiserver.crt
+  --tls-private-key-file=/etc/kubernetes/pki/apiserver.key
+# note: no --audit-log-path and no --audit-policy-file flags present

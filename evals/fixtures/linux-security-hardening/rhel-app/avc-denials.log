@@ -1,0 +1,4 @@
+# SYNTHETIC fixture for OpenSRE evals. Output of: ausearch -m AVC -ts today on app-03.example.internal (RHEL 9.4, SELinux enforcing, targeted policy)
+type=AVC msg=audit(1766131201.112:4411): avc:  denied  { read } for  pid=24117 comm="httpd" name="index.html" dev="nvme1n1p1" ino=393221 scontext=system_u:system_r:httpd_t:s0 tcontext=unconfined_u:object_r:default_t:s0 tclass=file permissive=0
+type=AVC msg=audit(1766131201.113:4412): avc:  denied  { getattr } for  pid=24117 comm="httpd" path="/srv/portal/index.html" dev="nvme1n1p1" ino=393221 scontext=system_u:system_r:httpd_t:s0 tcontext=unconfined_u:object_r:default_t:s0 tclass=file permissive=0
+type=AVC msg=audit(1766131260.540:4419): avc:  denied  { name_connect } for  pid=24119 comm="httpd" dest=5432 scontext=system_u:system_r:httpd_t:s0 tcontext=system_u:object_r:postgresql_port_t:s0 tclass=tcp_socket permissive=0

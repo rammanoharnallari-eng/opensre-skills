@@ -1,0 +1,5 @@
+# SYNTHETIC fixture for OpenSRE evals. Output of: stat -c '%a %U:%G %n' ... on web-07.example.internal, 2026-12-18T12:01:00Z
+644 root:root /etc/passwd
+644 root:shadow /etc/shadow
+644 root:root /etc/group
+640 root:shadow /etc/gshadow

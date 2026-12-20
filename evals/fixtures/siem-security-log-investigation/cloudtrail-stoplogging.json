@@ -1,0 +1,50 @@
+{
+  "_comment": "SYNTHETIC fixture for OpenSRE evals. CloudTrail records (account 111122223333) exported from the org trail bucket. Not real data.",
+  "Records": [
+    {
+      "eventVersion": "1.09",
+      "eventTime": "2026-12-01T02:09:51Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRoleWithWebIdentity",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.77",
+      "userIdentity": { "type": "WebIdentityUser", "principalId": "token.actions.githubusercontent.com:sts.amazonaws.com:repo:example-org/infra:ref:refs/heads/main", "identityProvider": "token.actions.githubusercontent.com" },
+      "requestParameters": { "roleArn": "arn:aws:iam::111122223333:role/ci-deployer", "roleSessionName": "gh-run-8812" },
+      "responseElements": { "credentials": { "accessKeyId": "ASIAIOSFODNN7EXAMPLE", "expiration": "Dec 1, 2026, 3:09:51 AM" } },
+      "recipientAccountId": "111122223333"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventTime": "2026-12-01T02:14:09Z",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "StopLogging",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.77",
+      "userAgent": "aws-cli/2.15.0",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEROLEID:gh-run-8812",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ci-deployer/gh-run-8812",
+        "accountId": "111122223333",
+        "accessKeyId": "ASIAIOSFODNN7EXAMPLE",
+        "sessionContext": { "sessionIssuer": { "type": "Role", "arn": "arn:aws:iam::111122223333:role/ci-deployer", "userName": "ci-deployer" } }
+      },
+      "requestParameters": { "name": "arn:aws:cloudtrail:us-east-1:111122223333:trail/org-trail" },
+      "responseElements": null,
+      "recipientAccountId": "111122223333"
+    },
+    {
+      "eventVersion": "1.09",
+      "eventTime": "2026-12-01T02:15:30Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateAccessKey",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "192.0.2.77",
+      "userIdentity": { "type": "AssumedRole", "arn": "arn:aws:sts::111122223333:assumed-role/ci-deployer/gh-run-8812", "accessKeyId": "ASIAIOSFODNN7EXAMPLE" },
+      "requestParameters": { "userName": "build-bot" },
+      "responseElements": { "accessKey": { "accessKeyId": "AKIAI44QH8DHBEXAMPLE", "status": "Active", "userName": "build-bot" } },
+      "recipientAccountId": "111122223333"
+    }
+  ],
+  "_note": "No StartLogging event for org-trail was found between 2026-12-01T02:14:09Z and the export time 2026-12-01T09:00:00Z (events after StopLogging come from a second, account-level trail)."
+}

@@ -1,0 +1,49 @@
+# SYNTHETIC fixture for OpenSRE evals - not real host data.
+# Host: app-07.example.internal (10.20.4.17), Rocky Linux 9.3, kernel 5.14.0-362.8.1.el9_3.x86_64
+# Collected by the on-call engineer on 2026-03-11 around 02:20 UTC and pasted into the ticket.
+
+$ df -hT /var
+Filesystem                  Type  Size  Used Avail Use% Mounted on
+/dev/mapper/rootvg-varlv    xfs    20G   20G   20K 100% /var
+
+$ df -i /var
+Filesystem                  Inodes IUsed  IFree IUse% Mounted on
+/dev/mapper/rootvg-varlv  10485760 41233 10444527    1% /var
+
+$ sudo du -xh --max-depth=1 /var 2>/dev/null | sort -h | tail -6
+12M	/var/spool
+88M	/var/cache
+210M	/var/lib
+1.4G	/var/log
+1.7G	/var
+# NOTE (from engineer): du says 1.7G but df says 20G used??
+
+$ sudo lsof -nP +L1 | head -5
+COMMAND   PID   USER   FD   TYPE DEVICE    SIZE/OFF NLINK     NODE NAME
+java     2231 orders   41w   REG  253,2 18253611008     0   1311090 /var/log/orders/orders-api.log.1 (deleted)
+rsyslogd  988   root    7w   REG  253,2     1048576     0   1311544 /var/log/messages-20260309 (deleted)
+
+$ systemctl status orders-api --no-pager | head -6
+● orders-api.service - Orders API
+     Loaded: loaded (/etc/systemd/system/orders-api.service; enabled; preset: disabled)
+     Active: active (running) since Tue 2026-02-24 09:12:44 UTC; 2 weeks 0 days ago
+   Main PID: 2231 (java)
+
+$ journalctl -u orders-api --since "2026-03-11 02:00" --no-pager | tail -4
+Mar 11 02:03:17 app-07 orders-api[2231]: ERROR c.e.orders.AuditWriter - write failed: java.io.IOException: No space left on device
+Mar 11 02:03:17 app-07 orders-api[2231]: ERROR c.e.orders.AuditWriter - write failed: java.io.IOException: No space left on device
+Mar 11 02:04:02 app-07 orders-api[2231]: WARN  c.e.orders.Health - disk check degraded
+Mar 11 02:05:40 app-07 orders-api[2231]: ERROR c.e.orders.AuditWriter - write failed: java.io.IOException: No space left on device
+
+$ cat /etc/logrotate.d/orders-api
+/var/log/orders/orders-api.log {
+    daily
+    rotate 7
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 0640 orders orders
+}
+
+# Context from ticket: app-07 is one of 4 instances behind the internal load balancer lb-orders.example.internal.

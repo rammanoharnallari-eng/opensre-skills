@@ -1,0 +1,4 @@
+# SYNTHETIC fixture - output of: alloy validate /tmp/candidate/config.alloy (exit code 1). Wording illustrative.
+Error: /tmp/candidate/config.alloy:8:3: unrecognized attribute name "scrape_intervall"
+Error: /tmp/candidate/config.alloy:6:1: missing required attribute "forward_to"
+Error: /tmp/candidate/config.alloy:18:17: component "loki.write.default.receiver" does not exist or is out of scope

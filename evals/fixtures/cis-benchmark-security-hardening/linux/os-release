@@ -1,0 +1,8 @@
+# SYNTHETIC fixture for OpenSRE evals. /etc/os-release from web-07.example.internal
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian

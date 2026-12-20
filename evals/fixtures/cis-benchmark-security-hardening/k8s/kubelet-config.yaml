@@ -1,0 +1,18 @@
+# SYNTHETIC fixture for OpenSRE evals. /var/lib/kubelet/config.yaml from node ip-10-0-3-17.example.internal
+# Self-managed kubeadm cluster, Kubernetes v1.29.4 (as reported by kubectl version). Collected 2026-12-18T11:10:00Z.
+apiVersion: kubelet.config.k8s.io/v1beta1
+kind: KubeletConfiguration
+authentication:
+  anonymous:
+    enabled: true
+  webhook:
+    enabled: false
+  x509:
+    clientCAFile: /etc/kubernetes/pki/ca.crt
+authorization:
+  mode: AlwaysAllow
+readOnlyPort: 10255
+protectKernelDefaults: false
+rotateCertificates: true
+serverTLSBootstrap: false
+eventRecordQPS: 5

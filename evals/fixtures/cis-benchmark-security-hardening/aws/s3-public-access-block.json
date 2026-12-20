@@ -1,0 +1,9 @@
+{
+  "_comment": "SYNTHETIC fixture for OpenSRE evals. Output of: aws s3control get-public-access-block --account-id 111122223333. Collected 2026-12-18T10:03:30Z. Two buckets are known to host a public static site (marketing-site-example, docs-site-example).",
+  "PublicAccessBlockConfiguration": {
+    "BlockPublicAcls": true,
+    "IgnorePublicAcls": true,
+    "BlockPublicPolicy": false,
+    "RestrictPublicBuckets": false
+  }
+}

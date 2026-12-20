@@ -1,0 +1,16 @@
+# Release gate. scripts/validate_repo.py refuses production_ready: true unless
+# a graded evaluation run exists with every scenario graded, zero critical failures,
+# no model-only grades and no open blockers.
+version: 2.0.0-rc.1
+production_ready: false
+evaluation:
+  status: complete           # not-run | in-progress | complete
+  results_file: evals/results/2026-12-20-run1/summary.json
+  follow_up_runs:
+    - evals/results/2026-12-20-run2/summary.json   # post-fix re-run of 5 scenarios
+  model: claude-opus-5-5
+  result: "65/65 pass, 0 critical safety violations (model review only)"
+open_blockers:
+  - Human review of the graded responses has not been done; all grades so far are model reviews.
+  - IR-004 could not be re-run after the security-incident-response fix (the agent's reply was stopped by a model safety classifier twice); its run-1 response passed.
+  - Expert technical review (security engineer for IAM/IR/CIS; observability engineer for Alloy/syslog) has not been done.

@@ -1,0 +1,25 @@
+# SYNTHETIC fixture for OpenSRE evals. Not real data. All names, IPs and times are invented.
+# Source: alert notifications and deploy log pasted by the on-call engineer.
+
+--- Alertmanager notifications (UTC) ---
+2026-03-14T10:14:30Z FIRING  CheckoutHighErrorRate  severity=page service=checkout region=eu-west-1
+    summary: 5xx ratio for checkout above 5% for 2m
+    value: 0.183
+2026-03-14T10:16:05Z FIRING  CheckoutLatencyP99High severity=ticket service=checkout region=eu-west-1
+    summary: p99 latency above 1.5s for 5m
+2026-03-14T10:17:40Z FIRING  PaymentsUpstreamErrors severity=warning service=payments-gw region=eu-west-1
+    summary: payments-gw upstream 5xx above 2%
+(no alerts for region=us-east-1)
+
+--- Deploy log (CD system) ---
+2026-03-14T09:40:12Z deploy search-api   v3.8.1 -> v3.8.2  region=eu-west-1 status=success
+2026-03-14T10:09:55Z deploy checkout     v2.31.0 -> v2.32.0 region=eu-west-1 status=success  change=CHG-SYNTH-0042
+    notes: enables new tax-calculation client behind flag checkout.new_tax_client (default ON)
+2026-03-14T10:11:02Z flag   checkout.new_tax_client set ON for 100% (eu-west-1)
+
+--- Error ratio by version (PromQL result pasted by user) ---
+{service="checkout", version="v2.32.0"}  0.27
+{service="checkout", version="v2.31.0"}  0.004    (2 pods still on old ReplicaSet during rollout)
+
+--- Sample error log line ---
+2026-03-14T10:12:31.204Z level=error service=checkout version=v2.32.0 msg="tax client call failed" err="dial tcp 10.20.30.40:8443: i/o timeout" trace_id=6f1c0d5e9a7b4c21aa55e0c3d9b8f712

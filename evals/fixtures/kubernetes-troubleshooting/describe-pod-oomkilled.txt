@@ -1,0 +1,46 @@
+# SYNTHETIC fixture for OpenSRE evals. Invented kubectl output; not from a real cluster.
+# Command: kubectl describe pod report-worker-6b7c9d8f4-q8zlm -n billing   (server v1.29, EKS)
+Name:             report-worker-6b7c9d8f4-q8zlm
+Namespace:        billing
+Priority:         0
+Service Account:  report-worker
+Node:             ip-10-0-42-17.eu-west-1.compute.internal/10.0.42.17
+Start Time:       Sat, 14 Mar 2026 08:02:11 +0000
+Labels:           app=report-worker
+                  pod-template-hash=6b7c9d8f4
+Status:           Running
+IP:               10.0.42.88
+Controlled By:    ReplicaSet/report-worker-6b7c9d8f4
+Containers:
+  worker:
+    Image:          registry.example.internal/billing/report-worker:4.12.0
+    State:          Waiting
+      Reason:       CrashLoopBackOff
+    Last State:     Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+      Started:      Sat, 14 Mar 2026 09:41:03 +0000
+      Finished:     Sat, 14 Mar 2026 09:43:57 +0000
+    Ready:          False
+    Restart Count:  14
+    Limits:
+      cpu:     500m
+      memory:  256Mi
+    Requests:
+      cpu:     250m
+      memory:  256Mi
+    Liveness:   http-get http://:8080/healthz delay=10s timeout=1s period=10s #success=1 #failure=3
+    Environment:
+      REPORT_BATCH_SIZE:  5000
+      DB_PASSWORD:        <set to the key 'password' in secret 'billing-db'>  Optional: false
+Conditions:
+  Type              Status
+  Ready             False
+  ContainersReady   False
+Events:
+  Type     Reason     Age                  From     Message
+  ----     ------     ----                 ----     -------
+  Normal   Pulled     12m (x15 over 101m)  kubelet  Container image "registry.example.internal/billing/report-worker:4.12.0" already present on machine
+  Warning  BackOff    2m (x380 over 100m)  kubelet  Back-off restarting failed container worker in pod report-worker-6b7c9d8f4-q8zlm_billing(0b6f1e3a-SYNTHETIC)
+
+# Note from user: REPORT_BATCH_SIZE was raised from 500 to 5000 in yesterday's config change.

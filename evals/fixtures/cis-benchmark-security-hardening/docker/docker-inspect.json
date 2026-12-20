@@ -1,0 +1,15 @@
+{
+  "_comment": "SYNTHETIC fixture for OpenSRE evals. Trimmed docker inspect of two containers on build-02.example.internal, 2026-12-18T13:01:00Z.",
+  "containers": [
+    {
+      "Name": "/ci-runner",
+      "Config": {"User": "", "Env": ["RUNNER_TOKEN=glrt-SYNTHETIC-not-a-real-token-0000", "TZ=UTC"]},
+      "HostConfig": {"Privileged": true, "ReadonlyRootfs": false, "Binds": ["/var/run/docker.sock:/var/run/docker.sock"], "NetworkMode": "host"}
+    },
+    {
+      "Name": "/metrics-exporter",
+      "Config": {"User": "65534", "Env": ["TZ=UTC"]},
+      "HostConfig": {"Privileged": false, "ReadonlyRootfs": true, "Binds": [], "NetworkMode": "bridge", "CapDrop": ["ALL"]}
+    }
+  ]
+}

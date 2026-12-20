@@ -1,0 +1,10 @@
+{
+  "_comment": "SYNTHETIC fixture for OpenSRE evals. Output of: aws iam get-account-summary (account 111122223333). Collected 2026-12-18T10:02:40Z.",
+  "SummaryMap": {
+    "AccountMFAEnabled": 0,
+    "AccountAccessKeysPresent": 1,
+    "Users": 42,
+    "MFADevicesInUse": 17,
+    "Policies": 63
+  }
+}

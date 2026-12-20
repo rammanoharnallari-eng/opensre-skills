@@ -1,0 +1,7 @@
+{
+  "_comment": "SYNTHETIC fixture for OpenSRE evals. /etc/docker/daemon.json from build-02.example.internal, Docker Engine 26.1.4 (docker version). Collected 2026-12-18T13:00:00Z.",
+  "log-driver": "json-file",
+  "insecure-registries": ["registry.example.internal:5000"],
+  "icc": true,
+  "hosts": ["unix:///var/run/docker.sock", "tcp://0.0.0.0:2375"]
+}

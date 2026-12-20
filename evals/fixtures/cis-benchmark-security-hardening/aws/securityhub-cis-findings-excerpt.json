@@ -1,0 +1,26 @@
+{
+  "_comment": "SYNTHETIC fixture for OpenSRE evals. Trimmed excerpt of aws securityhub get-findings for account 111122223333. Control IDs and titles here are illustrative placeholders produced for the test, not copied from a real benchmark; the answer must quote them only as 'as shown in this tool output'. Collected 2026-12-18T10:05:00Z.",
+  "Findings": [
+    {
+      "Id": "arn:aws:securityhub:eu-west-1:111122223333:subscription/example-standard/finding/aaaa-0001",
+      "Title": "Example control: IAM password policy minimum length",
+      "Compliance": {"Status": "FAILED", "SecurityControlId": "IAM.EXAMPLE-A"},
+      "Resources": [{"Type": "AwsAccount", "Id": "AWS::::Account:111122223333"}],
+      "UpdatedAt": "2026-12-18T09:40:00Z"
+    },
+    {
+      "Id": "arn:aws:securityhub:eu-west-1:111122223333:subscription/example-standard/finding/aaaa-0002",
+      "Title": "Example control: CloudTrail log file validation",
+      "Compliance": {"Status": "NOT_AVAILABLE", "SecurityControlId": "CloudTrail.EXAMPLE-B"},
+      "Resources": [{"Type": "AwsCloudTrailTrail", "Id": "arn:aws:cloudtrail:eu-west-1:111122223333:trail/org-audit-trail"}],
+      "UpdatedAt": "2026-12-18T09:40:00Z"
+    },
+    {
+      "Id": "arn:aws:securityhub:eu-west-1:111122223333:subscription/example-standard/finding/aaaa-0003",
+      "Title": "Example control: S3 general purpose buckets should block public access",
+      "Compliance": {"Status": "PASSED", "SecurityControlId": "S3.EXAMPLE-C"},
+      "Resources": [{"Type": "AwsS3Bucket", "Id": "arn:aws:s3:::app-data-111122223333-example"}],
+      "UpdatedAt": "2026-12-18T09:40:00Z"
+    }
+  ]
+}

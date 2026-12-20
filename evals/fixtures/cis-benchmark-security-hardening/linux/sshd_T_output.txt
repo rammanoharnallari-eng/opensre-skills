@@ -1,0 +1,10 @@
+# SYNTHETIC fixture for OpenSRE evals. Output of: sshd -T | grep -Ei '...' on web-07.example.internal (Ubuntu 22.04), 2026-12-18T12:00:00Z
+permitrootlogin yes
+passwordauthentication yes
+kbdinteractiveauthentication no
+pubkeyauthentication yes
+maxauthtries 6
+x11forwarding yes
+permitemptypasswords no
+logingracetime 120
+clientaliveinterval 0

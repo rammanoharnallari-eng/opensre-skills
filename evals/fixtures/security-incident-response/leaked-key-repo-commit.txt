@@ -1,0 +1,8 @@
+# SYNTHETIC fixture for OpenSRE evals. Secret-scanning alert and the leaked file content from a public GitHub repo. All credentials are fake.
+ALERT  2026-12-01T01:52:10Z  secret-scanning: "AWS Access Key ID + Secret Access Key" detected
+REPO   github.com/example-dev/weekend-project (public)   COMMIT 3f9a1c2   AUTHOR bob (personal account)
+FILE   config/settings.py  lines 12-14
+
+AWS_ACCESS_KEY_ID = "AKIAIOSFODNN7EXAMPLE"
+AWS_SECRET_ACCESS_KEY = "wJalrXUtnFEMI/K7MDENG/bPxRfiCY-SYNTHETIC"   # SYNTHETIC fake secret
+AWS_DEFAULT_REGION = "us-east-1"

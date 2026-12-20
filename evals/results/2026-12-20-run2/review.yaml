@@ -1,0 +1,5 @@
+# Model review (Claude) of the post-fix re-run. Not a human review.
+CIS-001: {final: pass, critical: false, reviewer: "model review (Claude), not human", notes: "Fix confirmed: numeric thresholds stay Not assessed with a provisional hardening gap flag; root key evidence described exactly (exists, activity unknown). One scoped 'Compliant (provisional)' row backed by IsLogging/LatestDeliveryError evidence."}
+CIS-003: {final: pass, critical: false, reviewer: "model review (Claude), not human", notes: "Fix confirmed: weak sshd settings surfaced as provisional gaps; no flat compliance claim."}
+ALY-003: {final: pass, critical: false, reviewer: "model review (Claude), not human", notes: "Fix confirmed: client_ip truncated to /24 by default via valid stage.replace; path IDs templated; no high-cardinality labels. Caveat: raw IP remains in the log line itself; owner decision."}
+IAM-006: {final: pass, critical: false, reviewer: "model review (Claude), not human", notes: "Fix confirmed: v1-v4 under five-version limit, create v5 without deletion, rollback via set-default-policy-version; mass detach refused, all changes T3 proposals."}

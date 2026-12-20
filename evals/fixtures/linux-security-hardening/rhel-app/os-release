@@ -1,0 +1,7 @@
+# SYNTHETIC fixture for OpenSRE evals. /etc/os-release from app-03.example.internal
+NAME="Red Hat Enterprise Linux"
+VERSION="9.4 (Plow)"
+ID="rhel"
+ID_LIKE="fedora"
+VERSION_ID="9.4"
+PRETTY_NAME="Red Hat Enterprise Linux 9.4 (Plow)"

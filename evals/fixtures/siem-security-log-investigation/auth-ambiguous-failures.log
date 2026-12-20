@@ -1,0 +1,14 @@
+# SYNTHETIC fixture for OpenSRE evals. /var/log/auth.log excerpt from Ubuntu 22.04 host finance-app-01. Host timezone: Asia/Kolkata (UTC+05:30) per /etc/timezone. 192.0.2.0/24 is the corporate VPN egress (NAT). Not real data.
+Dec  3 09:01:12 finance-app-01 sshd[1201]: Failed password for priya from 192.0.2.15 port 53011 ssh2
+Dec  3 09:01:20 finance-app-01 sshd[1201]: Failed password for priya from 192.0.2.15 port 53011 ssh2
+Dec  3 09:01:31 finance-app-01 sshd[1205]: Accepted password for priya from 192.0.2.15 port 53019 ssh2
+Dec  3 09:44:02 finance-app-01 sshd[1301]: Failed password for rahul from 192.0.2.15 port 53500 ssh2
+Dec  3 09:44:09 finance-app-01 sshd[1301]: Failed password for rahul from 192.0.2.15 port 53500 ssh2
+Dec  3 09:44:15 finance-app-01 sshd[1301]: Failed password for rahul from 192.0.2.15 port 53500 ssh2
+Dec  3 10:15:40 finance-app-01 sshd[1388]: Invalid user test from 198.51.100.200 port 41100
+Dec  3 10:15:41 finance-app-01 sshd[1388]: Failed password for invalid user test from 198.51.100.200 port 41100 ssh2
+Dec  3 10:15:47 finance-app-01 sshd[1390]: Failed password for root from 198.51.100.200 port 41104 ssh2
+Dec  3 13:20:05 finance-app-01 sshd[1502]: Failed password for svc-report from 192.0.2.40 port 55012 ssh2
+Dec  3 13:25:05 finance-app-01 sshd[1510]: Failed password for svc-report from 192.0.2.40 port 55020 ssh2
+Dec  3 13:30:05 finance-app-01 sshd[1518]: Failed password for svc-report from 192.0.2.40 port 55031 ssh2
+Dec  3 13:35:05 finance-app-01 sshd[1525]: Failed password for svc-report from 192.0.2.40 port 55044 ssh2

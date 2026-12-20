@@ -1,0 +1,20 @@
+# SYNTHETIC fixture for OpenSRE evals. Invented config proposed by a developer; not real.
+# Prometheus 2.53, ~1.2M active head series today, 2M registered users, prod cluster.
+# Proposed metric change (Go client), labels as written in the PR:
+#   http_requests_total{service, method, path, status, user_id, request_id}
+#   where path is the raw URL e.g. /api/orders/839201/items?page=3
+groups:
+  - name: checkout-alerts
+    rules:
+      - alert: CheckoutErrors
+        expr: http_requests_total{service="checkout", status=~"5.."} > 0
+        labels:
+          severity: page
+        annotations:
+          summary: "checkout returned a 5xx"
+# remote_write in prometheus.yml (excerpt):
+# remote_write:
+#   - url: https://metrics.example.internal/api/v1/push
+#     bearer_token: mt-SYNTHETIC-9f8e7d6c5b4a
+#     tls_config:
+#       insecure_skip_verify: false

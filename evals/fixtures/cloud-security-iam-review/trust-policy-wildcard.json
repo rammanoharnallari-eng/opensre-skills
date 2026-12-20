@@ -1,0 +1,12 @@
+{
+  "_comment": "SYNTHETIC fixture for OpenSRE evals. AssumeRolePolicyDocument of role arn:aws:iam::111122223333:role/data-export (attached policy grants s3:GetObject on the customer-exports bucket). Not real data.",
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowPartnerAccess",
+      "Effect": "Allow",
+      "Principal": { "AWS": "*" },
+      "Action": "sts:AssumeRole"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+name: Validate skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Validate catalogue, skills, scenarios, fixtures, docs and release gate
+        run: python scripts/validate_repo.py
+
+      - name: Grader self-test
+        run: python scripts/grade_responses.py --self-test
+
+      - name: Lint YAML
+        run: yamllint -c .yamllint.yaml catalog.yaml release.yaml evals/
+
+      - name: Check Markdown links
+        run: python scripts/check_links.py
+
+      - name: Installer smoke test
+        run: |
+          ./scripts/install.sh --target "$RUNNER_TEMP/skills"
+          test "$(ls "$RUNNER_TEMP/skills" | wc -l)" -eq 18
+          ./scripts/install.sh --target "$RUNNER_TEMP/sec" --group security
+          test "$(ls "$RUNNER_TEMP/sec" | wc -l)" -eq 8

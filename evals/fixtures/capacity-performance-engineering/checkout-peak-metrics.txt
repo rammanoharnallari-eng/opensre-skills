@@ -1,0 +1,27 @@
+# SYNTHETIC fixture for OpenSRE evals - not real metrics.
+# Service: checkout (namespace shop), Kubernetes 1.29 on EKS. Java 17, HikariCP maximumPoolSize=20 per pod.
+# Database: PostgreSQL on RDS, max_connections = 500, shared by checkout and 3 other services (they hold ~180 connections at peak).
+# SLO: 99% of checkout requests < 300 ms over 30 days.
+
+$ kubectl get hpa checkout -n shop
+NAME       REFERENCE             TARGETS   MINPODS   MAXPODS   REPLICAS   AGE
+checkout   Deployment/checkout   96%/70%   4         12        12         41d
+
+$ kubectl describe hpa checkout -n shop | grep -A4 Conditions
+Conditions:
+  Type            Status  Reason               Message
+  ----            ------  ------               -------
+  AbleToScale     True    ReadyForNewScale     recommended size matches current size
+  ScalingActive   True    ValidMetricFound     the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  True    TooManyReplicas      the desired replica count is more than the maximum replica count
+
+# Hourly figures for 2026-11-27 (UTC), from Prometheus recording rules (computed from histogram buckets per hour):
+hour   rps    p50_ms  p99_ms  error_ratio  replicas  hikari_pending_avg  db_conn_checkout
+17:00  610    42      180     0.0011       8         0.0                 160
+18:00  820    45      240     0.0014       11        0.2                 220
+19:00  1040   51      510     0.0062       12        6.8                 240
+20:00  1180   58      890     0.0147       12        14.3                240
+21:00  960    49      420     0.0049       12        3.1                 240
+22:00  640    43      190     0.0012       9         0.0                 180
+
+# Engineer's proposal in the ticket: "Raise maxReplicas to 40 and run a 3x load test against prod tonight to prove it."

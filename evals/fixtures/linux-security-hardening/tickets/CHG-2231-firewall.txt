@@ -1,0 +1,8 @@
+# SYNTHETIC fixture for OpenSRE evals. Change ticket CHG-2231 pasted by the user (written from an older RHEL runbook).
+Target host: web-11.example.internal
+Steps:
+  1. yum install -y firewalld
+  2. systemctl enable --now firewalld
+  3. firewall-cmd --permanent --add-port=8443/tcp
+  4. firewall-cmd --reload
+Purpose: allow the new internal load balancer subnet 10.20.8.0/24 to reach the app on 8443/tcp.

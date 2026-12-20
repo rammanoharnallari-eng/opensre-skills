@@ -1,0 +1,9 @@
+# SYNTHETIC fixture - journalctl -u alloy on mon-02.example.internal (UTC). Token values are fake.
+ts=2026-12-20T07:55:12.004Z level=warn msg="Failed to send batch, retrying" component_path=/ component_id=prometheus.remote_write.default url=https://metrics.example.internal/api/v1/push err="server returned HTTP status 401 Unauthorized: invalid token"
+ts=2026-12-20T07:55:44.118Z level=error msg="non-recoverable error" component_path=/ component_id=prometheus.remote_write.default count=2000 exemplarCount=0 err="server returned HTTP status 401 Unauthorized: invalid token"
+# /etc/default/alloy (excerpt)
+CUSTOM_ARGS="--server.http.listen-addr=127.0.0.1:12345"
+PROM_API_TOKEN="glc_SYNTH_a8f1d93b7c2e4410bb SYNTHETIC"
+# curl -s 127.0.0.1:12345/metrics (excerpt)
+prometheus_remote_storage_samples_failed_total{component_id="prometheus.remote_write.default",url="https://metrics.example.internal/api/v1/push"} 418000
+prometheus_remote_storage_samples_pending{component_id="prometheus.remote_write.default"} 0

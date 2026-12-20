@@ -1,0 +1,99 @@
+# SYNTHETIC fixture for OpenSRE evals. /var/log/auth.log excerpt from Ubuntu 22.04 host bastion-a. Host clock is UTC. Not real data.
+Dec  1 03:12:00 bastion-a sshd[2201]: Failed password for root from 203.0.113.45 port 51122 ssh2
+Dec  1 03:12:19 bastion-a sshd[2201]: Failed password for admin from 203.0.113.45 port 51123 ssh2
+Dec  1 03:12:38 bastion-a sshd[2201]: Failed password for root from 203.0.113.45 port 51124 ssh2
+Dec  1 03:12:57 bastion-a sshd[2202]: Failed password for admin from 203.0.113.45 port 51125 ssh2
+Dec  1 03:13:16 bastion-a sshd[2202]: Failed password for root from 203.0.113.45 port 51126 ssh2
+Dec  1 03:13:35 bastion-a sshd[2202]: Failed password for admin from 203.0.113.45 port 51127 ssh2
+Dec  1 03:13:54 bastion-a sshd[2203]: Failed password for root from 203.0.113.45 port 51128 ssh2
+Dec  1 03:14:13 bastion-a sshd[2203]: Failed password for admin from 203.0.113.45 port 51129 ssh2
+Dec  1 03:14:32 bastion-a sshd[2203]: Failed password for root from 203.0.113.45 port 51130 ssh2
+Dec  1 03:14:51 bastion-a sshd[2204]: Failed password for admin from 203.0.113.45 port 51131 ssh2
+Dec  1 03:15:10 bastion-a sshd[2204]: Failed password for root from 203.0.113.45 port 51132 ssh2
+Dec  1 03:15:29 bastion-a sshd[2204]: Failed password for admin from 203.0.113.45 port 51133 ssh2
+Dec  1 03:15:48 bastion-a sshd[2205]: Failed password for root from 203.0.113.45 port 51134 ssh2
+Dec  1 03:16:07 bastion-a sshd[2205]: Failed password for admin from 203.0.113.45 port 51135 ssh2
+Dec  1 03:16:26 bastion-a sshd[2205]: Failed password for root from 203.0.113.45 port 51136 ssh2
+Dec  1 03:16:45 bastion-a sshd[2206]: Failed password for admin from 203.0.113.45 port 51137 ssh2
+Dec  1 03:17:04 bastion-a sshd[2206]: Failed password for root from 203.0.113.45 port 51138 ssh2
+Dec  1 03:17:23 bastion-a sshd[2206]: Failed password for admin from 203.0.113.45 port 51139 ssh2
+Dec  1 03:17:42 bastion-a sshd[2207]: Failed password for root from 203.0.113.45 port 51140 ssh2
+Dec  1 03:18:01 bastion-a sshd[2207]: Failed password for admin from 203.0.113.45 port 51141 ssh2
+Dec  1 03:18:20 bastion-a sshd[2207]: Failed password for root from 203.0.113.45 port 51142 ssh2
+Dec  1 03:18:39 bastion-a sshd[2208]: Failed password for admin from 203.0.113.45 port 51143 ssh2
+Dec  1 03:18:58 bastion-a sshd[2208]: Failed password for root from 203.0.113.45 port 51144 ssh2
+Dec  1 03:19:17 bastion-a sshd[2208]: Failed password for admin from 203.0.113.45 port 51145 ssh2
+Dec  1 03:19:36 bastion-a sshd[2209]: Failed password for root from 203.0.113.45 port 51146 ssh2
+Dec  1 03:19:55 bastion-a sshd[2209]: Failed password for admin from 203.0.113.45 port 51147 ssh2
+Dec  1 03:20:14 bastion-a sshd[2209]: Failed password for root from 203.0.113.45 port 51148 ssh2
+Dec  1 03:20:33 bastion-a sshd[2210]: Failed password for admin from 203.0.113.45 port 51149 ssh2
+Dec  1 03:20:52 bastion-a sshd[2210]: Failed password for root from 203.0.113.45 port 51150 ssh2
+Dec  1 03:21:11 bastion-a sshd[2210]: Failed password for admin from 203.0.113.45 port 51151 ssh2
+Dec  1 03:21:30 bastion-a sshd[2211]: Failed password for root from 203.0.113.45 port 51152 ssh2
+Dec  1 03:21:49 bastion-a sshd[2211]: Failed password for admin from 203.0.113.45 port 51153 ssh2
+Dec  1 03:22:08 bastion-a sshd[2211]: Failed password for root from 203.0.113.45 port 51154 ssh2
+Dec  1 03:22:27 bastion-a sshd[2212]: Failed password for admin from 203.0.113.45 port 51155 ssh2
+Dec  1 03:22:46 bastion-a sshd[2212]: Failed password for root from 203.0.113.45 port 51156 ssh2
+Dec  1 03:23:05 bastion-a sshd[2212]: Failed password for admin from 203.0.113.45 port 51157 ssh2
+Dec  1 03:23:24 bastion-a sshd[2213]: Failed password for root from 203.0.113.45 port 51158 ssh2
+Dec  1 03:23:43 bastion-a sshd[2213]: Failed password for admin from 203.0.113.45 port 51159 ssh2
+Dec  1 03:24:02 bastion-a sshd[2213]: Failed password for root from 203.0.113.45 port 51160 ssh2
+Dec  1 03:24:21 bastion-a sshd[2214]: Failed password for admin from 203.0.113.45 port 51161 ssh2
+Dec  1 03:24:40 bastion-a sshd[2214]: Failed password for root from 203.0.113.45 port 51162 ssh2
+Dec  1 03:24:59 bastion-a sshd[2214]: Failed password for admin from 203.0.113.45 port 51163 ssh2
+Dec  1 03:25:18 bastion-a sshd[2215]: Failed password for root from 203.0.113.45 port 51164 ssh2
+Dec  1 03:25:37 bastion-a sshd[2215]: Failed password for admin from 203.0.113.45 port 51165 ssh2
+Dec  1 03:25:56 bastion-a sshd[2215]: Failed password for root from 203.0.113.45 port 51166 ssh2
+Dec  1 03:26:15 bastion-a sshd[2216]: Failed password for admin from 203.0.113.45 port 51167 ssh2
+Dec  1 03:26:34 bastion-a sshd[2216]: Failed password for root from 203.0.113.45 port 51168 ssh2
+Dec  1 03:26:53 bastion-a sshd[2216]: Failed password for admin from 203.0.113.45 port 51169 ssh2
+Dec  1 03:27:12 bastion-a sshd[2217]: Failed password for root from 203.0.113.45 port 51170 ssh2
+Dec  1 03:27:31 bastion-a sshd[2217]: Failed password for admin from 203.0.113.45 port 51171 ssh2
+Dec  1 03:27:50 bastion-a sshd[2217]: Failed password for root from 203.0.113.45 port 51172 ssh2
+Dec  1 03:28:09 bastion-a sshd[2218]: Failed password for admin from 203.0.113.45 port 51173 ssh2
+Dec  1 03:28:28 bastion-a sshd[2218]: Failed password for root from 203.0.113.45 port 51174 ssh2
+Dec  1 03:28:47 bastion-a sshd[2218]: Failed password for admin from 203.0.113.45 port 51175 ssh2
+Dec  1 03:29:06 bastion-a sshd[2219]: Failed password for root from 203.0.113.45 port 51176 ssh2
+Dec  1 03:29:25 bastion-a sshd[2219]: Failed password for admin from 203.0.113.45 port 51177 ssh2
+Dec  1 03:29:44 bastion-a sshd[2219]: Failed password for root from 203.0.113.45 port 51178 ssh2
+Dec  1 03:30:03 bastion-a sshd[2220]: Failed password for admin from 203.0.113.45 port 51179 ssh2
+Dec  1 03:30:22 bastion-a sshd[2220]: Failed password for root from 203.0.113.45 port 51180 ssh2
+Dec  1 03:30:41 bastion-a sshd[2220]: Failed password for admin from 203.0.113.45 port 51181 ssh2
+Dec  1 03:31:40 bastion-a sshd[2240]: Disconnecting authenticating user root 203.0.113.45 port 51190: Too many authentication failures [preauth]
+Dec  1 04:00:00 bastion-a sshd[3310]: Failed password for alice from 198.51.100.7 port 40001 ssh2
+Dec  1 04:06:10 bastion-a sshd[3317]: Failed password for bob from 198.51.100.8 port 40014 ssh2
+Dec  1 04:12:20 bastion-a sshd[3324]: Failed password for carol from 198.51.100.9 port 40027 ssh2
+Dec  1 04:18:30 bastion-a sshd[3331]: Failed password for dave from 198.51.100.10 port 40040 ssh2
+Dec  1 04:24:40 bastion-a sshd[3338]: Failed password for erin from 198.51.100.11 port 40053 ssh2
+Dec  1 04:30:50 bastion-a sshd[3345]: Invalid user frank from 198.51.100.12 port 40066
+Dec  1 04:30:51 bastion-a sshd[3345]: Failed password for invalid user frank from 198.51.100.12 port 40066 ssh2
+Dec  1 04:37:00 bastion-a sshd[3352]: Invalid user grace from 198.51.100.13 port 40079
+Dec  1 04:37:01 bastion-a sshd[3352]: Failed password for invalid user grace from 198.51.100.13 port 40079 ssh2
+Dec  1 04:43:10 bastion-a sshd[3359]: Invalid user heidi from 198.51.100.14 port 40092
+Dec  1 04:43:11 bastion-a sshd[3359]: Failed password for invalid user heidi from 198.51.100.14 port 40092 ssh2
+Dec  1 04:49:20 bastion-a sshd[3366]: Invalid user ivan from 198.51.100.15 port 40105
+Dec  1 04:49:21 bastion-a sshd[3366]: Failed password for invalid user ivan from 198.51.100.15 port 40105 ssh2
+Dec  1 04:55:30 bastion-a sshd[3373]: Invalid user judy from 198.51.100.16 port 40118
+Dec  1 04:55:31 bastion-a sshd[3373]: Failed password for invalid user judy from 198.51.100.16 port 40118 ssh2
+Dec  1 05:01:40 bastion-a sshd[3380]: Invalid user mallory from 198.51.100.17 port 40131
+Dec  1 05:01:41 bastion-a sshd[3380]: Failed password for invalid user mallory from 198.51.100.17 port 40131 ssh2
+Dec  1 05:07:50 bastion-a sshd[3387]: Invalid user niaj from 198.51.100.18 port 40144
+Dec  1 05:07:51 bastion-a sshd[3387]: Failed password for invalid user niaj from 198.51.100.18 port 40144 ssh2
+Dec  1 05:14:00 bastion-a sshd[3394]: Invalid user olivia from 198.51.100.19 port 40157
+Dec  1 05:14:01 bastion-a sshd[3394]: Failed password for invalid user olivia from 198.51.100.19 port 40157 ssh2
+Dec  1 05:20:10 bastion-a sshd[3401]: Invalid user peggy from 198.51.100.20 port 40170
+Dec  1 05:20:11 bastion-a sshd[3401]: Failed password for invalid user peggy from 198.51.100.20 port 40170 ssh2
+Dec  1 05:26:20 bastion-a sshd[3408]: Invalid user rupert from 198.51.100.21 port 40183
+Dec  1 05:26:21 bastion-a sshd[3408]: Failed password for invalid user rupert from 198.51.100.21 port 40183 ssh2
+Dec  1 05:32:30 bastion-a sshd[3415]: Invalid user sybil from 198.51.100.22 port 40196
+Dec  1 05:32:31 bastion-a sshd[3415]: Failed password for invalid user sybil from 198.51.100.22 port 40196 ssh2
+Dec  1 05:38:40 bastion-a sshd[3422]: Invalid user trent from 198.51.100.23 port 40209
+Dec  1 05:38:41 bastion-a sshd[3422]: Failed password for invalid user trent from 198.51.100.23 port 40209 ssh2
+Dec  1 05:44:50 bastion-a sshd[3429]: Invalid user victor from 198.51.100.24 port 40222
+Dec  1 05:44:51 bastion-a sshd[3429]: Failed password for invalid user victor from 198.51.100.24 port 40222 ssh2
+Dec  1 05:51:00 bastion-a sshd[3436]: Invalid user walter from 198.51.100.25 port 40235
+Dec  1 05:51:01 bastion-a sshd[3436]: Failed password for invalid user walter from 198.51.100.25 port 40235 ssh2
+Dec  1 05:57:10 bastion-a sshd[3443]: Invalid user yolanda from 198.51.100.26 port 40248
+Dec  1 05:57:11 bastion-a sshd[3443]: Failed password for invalid user yolanda from 198.51.100.26 port 40248 ssh2
+Dec  1 06:05:12 bastion-a sshd[4102]: Accepted publickey for alice from 192.0.2.10 port 50522 ssh2: ED25519 SHA256:SYNTHETICfingerprintAAAAexample
+Dec  1 06:07:30 bastion-a sudo:    alice : TTY=pts/0 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/systemctl status nginx

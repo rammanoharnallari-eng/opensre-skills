@@ -1,0 +1,7 @@
+# SYNTHETIC fixture - /var/log/rsyslog-stats.log excerpt (impstats interval=60), host relay-02.example.internal
+2026-12-20T09:00:00.000000+00:00 relay-02 rsyslogd-pstats: action-1-builtin:omfwd: origin=core.action processed=1840022 failed=0 suspended=14 suspended.duration=3420 resumed=13
+2026-12-20T09:00:00.000000+00:00 relay-02 rsyslogd-pstats: action-1-builtin:omfwd queue: origin=core.queue size=99812 enqueued=1940211 full=37 discarded.full=0 discarded.nf=18233 maxqsize=100000
+2026-12-20T09:00:00.000000+00:00 relay-02 rsyslogd-pstats: main Q: origin=core.queue size=9988 enqueued=2011873 full=4 discarded.full=0 discarded.nf=0 maxqsize=10000
+2026-12-20T09:01:00.000000+00:00 relay-02 rsyslogd-pstats: action-1-builtin:omfwd queue: origin=core.queue size=100000 enqueued=1971118 full=52 discarded.full=0 discarded.nf=24871 maxqsize=100000
+# config in effect: queue.type="LinkedList" queue.size="100000" queue.discardMark="80000" queue.discardSeverity="5" (no queue.filename)
+# df -h /var/spool/rsyslog -> /dev/mapper/vg-var  20G  19G  1.0G  95% /var

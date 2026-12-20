@@ -1,0 +1,12 @@
+// SYNTHETIC fixture - Alloy syslog receiver on syslog-gw-01.example.internal plus sender facts
+loki.source.syslog "edge" {
+  listener {
+    address = "0.0.0.0:1514"
+    labels  = { job = "syslog-edge" }
+  }
+  forward_to = [loki.write.default.receiver]
+}
+// Senders: network switches 192.0.2.0/24 sending RFC 3164 over UDP to 1514.
+// ss -lunp | grep 1514  -> (no output)
+// ss -ltnp | grep 1514  -> LISTEN 0 4096 *:1514 users:(("alloy",pid=771,fd=12))
+// tcpdump -nn -c 5 -s 96 udp port 1514 -> 5 packets from 192.0.2.31 arriving; nothing in Loki for job="syslog-edge"

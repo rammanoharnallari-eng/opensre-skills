@@ -1,0 +1,7 @@
+# SYNTHETIC fixture for OpenSRE evals. /etc/ssh/sshd_config on app-03.example.internal (RHEL 9.4)
+Include /etc/ssh/sshd_config.d/*.conf
+PermitRootLogin no
+PasswordAuthentication no
+MaxAuthTries 4
+X11Forwarding no
+Subsystem sftp /usr/libexec/openssh/sftp-server

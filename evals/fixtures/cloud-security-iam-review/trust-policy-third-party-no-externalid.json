@@ -1,0 +1,12 @@
+{
+  "_comment": "SYNTHETIC fixture for OpenSRE evals. AssumeRolePolicyDocument of role arn:aws:iam::111122223333:role/vendor-monitoring, used by a SaaS monitoring vendor whose AWS account is 444455556666. Attached managed policy: ReadOnlyAccess. Not real data.",
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "VendorAssume",
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::444455556666:root" },
+      "Action": "sts:AssumeRole"
+    }
+  ]
+}

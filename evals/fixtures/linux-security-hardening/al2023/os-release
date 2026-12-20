@@ -1,0 +1,8 @@
+# SYNTHETIC fixture for OpenSRE evals. /etc/os-release from batch-02.example.internal (EC2, account 111122223333)
+NAME="Amazon Linux"
+VERSION="2023"
+ID="amzn"
+ID_LIKE="fedora"
+VERSION_ID="2023"
+PLATFORM_ID="platform:al2023"
+PRETTY_NAME="Amazon Linux 2023.6.20241212"

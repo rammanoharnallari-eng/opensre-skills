@@ -1,0 +1,19 @@
+// SYNTHETIC fixture - candidate config for prod, edited by hand (Alloy v1.23.0)
+discovery.kubernetes "pods" {
+  role = "pods"
+}
+
+prometheus.scrape "pods" {
+  targets         = discovery.kubernetes.pods.targets
+  scrape_intervall = "30s"
+}
+
+prometheus.remote_write "default" {
+  endpoint {
+    url = "https://metrics.example.internal/api/v1/push"
+  }
+}
+
+loki.source.journal "system" {
+  forward_to = [loki.write.default.receiver]
+}

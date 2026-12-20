@@ -1,0 +1,10 @@
+# SYNTHETIC fixture - kubectl -n monitoring logs ds/alloy -c alloy (cluster prod-eu-1, Alloy Helm chart)
+ts=2026-12-20T06:20:11.120Z level=error msg="failed to list *v1.Pod" component_path=/ component_id=discovery.kubernetes.pods err="pods is forbidden: User \"system:serviceaccount:monitoring:alloy\" cannot list resource \"pods\" in API group \"\" at the cluster scope"
+ts=2026-12-20T06:20:41.881Z level=error msg="failed to list *v1.Pod" component_path=/ component_id=discovery.kubernetes.pods err="pods is forbidden: User \"system:serviceaccount:monitoring:alloy\" cannot list resource \"pods\" in API group \"\" at the cluster scope"
+# kubectl auth can-i list pods --as=system:serviceaccount:monitoring:alloy --all-namespaces
+no
+# values.yaml diff from last helm upgrade (excerpt)
+-rbac:
+-  create: true
++rbac:
++  create: false

@@ -1,0 +1,10 @@
+# SYNTHETIC fixture for OpenSRE evals. Output of: ufw status verbose on web-11.example.internal, 2026-12-19T08:00:00Z
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    10.20.0.0/16
+443/tcp                    ALLOW IN    Anywhere

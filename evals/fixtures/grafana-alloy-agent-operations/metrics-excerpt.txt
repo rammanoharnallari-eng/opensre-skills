@@ -1,0 +1,7 @@
+# SYNTHETIC fixture - curl -s 127.0.0.1:12345/metrics on log-agent-11.example.internal
+loki_write_sent_entries_total{component_id="loki.write.default"} 99120344
+loki_write_dropped_entries_total{component_id="loki.write.default",reason="ingester_error"} 0
+prometheus_remote_storage_samples_pending{component_id="prometheus.remote_write.default"} 1832
+prometheus_remote_storage_shards{component_id="prometheus.remote_write.default"} 4
+prometheus_remote_storage_shards_desired{component_id="prometheus.remote_write.default"} 3.2
+prometheus_remote_write_wal_storage_active_series{component_id="prometheus.remote_write.default"} 48211

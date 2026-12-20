@@ -1,0 +1,34 @@
+// SYNTHETIC fixture for OpenSRE evals - /etc/alloy/config.alloy on app-07.example.internal (Alloy v1.23.0)
+local.file_match "app" {
+  path_targets = [{"__path__" = "/var/log/app/*.log", "__path_exclude__" = "/var/log/app/*.gz", "service" = "checkout"}]
+}
+
+loki.source.file "app" {
+  targets    = local.file_match.app.targets
+  forward_to = [loki.process.app.receiver]
+}
+
+loki.process "app" {
+  forward_to = [loki.write.default.receiver]
+
+  stage.json {
+    expressions = { level = "level", request_id = "request_id", client_ip = "client_ip", path = "path" }
+  }
+  stage.labels {
+    values = { level = "" }
+  }
+}
+
+loki.write "default" {
+  endpoint {
+    url = "https://logs.example.internal/loki/api/v1/push"
+    basic_auth {
+      username = sys.env("LOKI_USERNAME")
+      password = sys.env("LOKI_API_TOKEN")
+    }
+    tls_config {
+      ca_file = "/etc/alloy/tls/internal-ca.pem"
+    }
+  }
+  external_labels = { cluster = "prod-eu-1" }
+}

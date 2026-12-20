@@ -1,0 +1,35 @@
+{
+  "_comment": "SYNTHETIC fixture for OpenSRE evals. Output of aws iam get-policy-version for a customer-managed policy attached to role app-deployer and group developers in account 111122223333. Not real data.",
+  "PolicyVersion": {
+    "Document": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Sid": "LegacyFullAccess",
+          "Effect": "Allow",
+          "Action": "*",
+          "Resource": "*"
+        },
+        {
+          "Sid": "PassAnyRole",
+          "Effect": "Allow",
+          "Action": "iam:PassRole",
+          "Resource": "*"
+        }
+      ]
+    },
+    "VersionId": "v4",
+    "IsDefaultVersion": true,
+    "CreateDate": "2025-03-14T10:22:31Z"
+  },
+  "_attachments": {
+    "PolicyArn": "arn:aws:iam::111122223333:policy/legacy-deployer",
+    "AttachedTo": [
+      "arn:aws:iam::111122223333:role/app-deployer",
+      "arn:aws:iam::111122223333:group/developers"
+    ],
+    "GroupMembers": 14,
+    "PreviousVersions": ["v1", "v2", "v3"]
+  },
+  "_service_last_accessed_app_deployer_90d": ["s3", "ecs", "ecr", "logs", "iam"]
+}
